@@ -10,6 +10,7 @@ var automated DorianKeyBindEdit e_Key6;
 var automated DorianKeyBindEdit e_Key7;
 var automated DorianKeyBindEdit e_Key8;
 var automated DorianKeyBindEdit e_Key9;
+var automated DorianKeyBindEdit e_Key10;
 
 var automated GUILabel l_Key0;
 var automated GUILabel l_Key2;
@@ -20,10 +21,11 @@ var automated GUILabel l_Key6;
 var automated GUILabel l_Key7;
 var automated GUILabel l_Key8;
 var automated GUILabel l_Key9;
+var automated GUILabel l_Key10;
 
 var automated GUIButton b_Clear;
 var string ClearText;
-var string TitanText, AmmoText, ReloadText, RandomText, GibPrefText, NextArtText, PrevArtText, ActArtText, GrappleText;
+var string TitanText, AmmoText, ReloadText, RandomText, GibPrefText, NextArtText, PrevArtText, ActArtText, GrappleText, LoadoutText;
 var bool bReady;
 
 function InitComponent(GUIController InController, GUIComponent InOwner)
@@ -39,6 +41,7 @@ function InitComponent(GUIController InController, GUIComponent InOwner)
    e_Key7.KeyCode = class'DorianServerInteractions'.default.CustomKey[7];
    e_Key8.KeyCode = class'DorianServerInteractions'.default.CustomKey[8];
    e_Key9.KeyCode = class'DorianServerInteractions'.default.CustomKey[9];
+   e_Key10.KeyCode = class'DorianServerInteractions'.default.CustomKey[10];
 
    l_Key0.Caption = TitanText;
    l_Key2.Caption = AmmoText;
@@ -49,6 +52,7 @@ function InitComponent(GUIController InController, GUIComponent InOwner)
    l_Key7.Caption = PrevArtText;
    l_Key8.Caption = ActArtText;
    l_Key9.Caption = GrappleText;
+   l_Key10.Caption = LoadoutText;
    b_Clear.Caption = ClearText;
 
    Super.InitComponent(InController, InOwner);
@@ -71,6 +75,7 @@ function bool ClearClicked(GUIComponent Sender)
    e_Key7.ResetKey();
    e_Key8.ResetKey();
    e_Key9.ResetKey();
+   e_Key10.ResetKey();
    SaveAll();
    return true;
 }
@@ -89,6 +94,7 @@ final private function SaveAll()
    class'DorianServerInteractions'.default.CustomKey[7] = EInputKey(e_Key7.KeyCode);
    class'DorianServerInteractions'.default.CustomKey[8] = EInputKey(e_Key8.KeyCode);
    class'DorianServerInteractions'.default.CustomKey[9] = EInputKey(e_Key9.KeyCode);
+   class'DorianServerInteractions'.default.CustomKey[10] = EInputKey(e_Key10.KeyCode);
 
    class'DorianServerInteractions'.static.StaticSaveConfig();
 }
@@ -302,6 +308,29 @@ defaultproperties
    End Object
    e_Key9=DorianKeyBindEdit'DorianServerInteractionsV1.DorianServerBindPanel.Key9Edit'
 
+   Begin Object Class=GUILabel Name=Key10Label
+     TextColor=(B=255,G=255,R=255)
+     WinTop=0.460000
+     WinLeft=0.520000
+     WinWidth=0.250000
+     WinHeight=0.040000
+   End Object
+   l_Key10=GUILabel'DorianServerInteractionsV1.DorianServerBindPanel.Key10Label'
+
+   Begin Object Class=DorianKeyBindEdit Name=Key10Edit
+     OnKeyChanged=DorianServerBindPanel.AnyKeyChanged
+     WinTop=0.460000
+     WinLeft=0.780000
+     WinWidth=0.180000
+     WinHeight=0.040000
+     OnActivate=Key10Edit.InternalActivate
+     OnDeActivate=Key10Edit.InternalDeactivate
+     OnClick=Key10Edit.MouseClick
+     OnKeyType=Key10Edit.InternalOnKeyType
+     OnKeyEvent=Key10Edit.InternalOnKeyEvent
+   End Object
+   e_Key10=DorianKeyBindEdit'DorianServerInteractionsV1.DorianServerBindPanel.Key10Edit'
+
    TitanText="TitanRPG Menu"
    AmmoText="Change Ammo"
    ReloadText="Reload"
@@ -311,6 +340,7 @@ defaultproperties
    PrevArtText="Previous Artifact"
    ActArtText="Activate Artifact"
    GrappleText="Grappling Hook Ability"
+   LoadoutText="Change Weapon Loadout"
    ClearText="Clear Binds"
 
    Begin Object Class=GUIButton Name=ClearBindsButton
