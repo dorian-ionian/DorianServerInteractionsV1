@@ -11,6 +11,8 @@ var string CustomCmd[11];
 
 var localized string MenuName;
 var localized string MenuHelp;
+var localized string PrefsMenuName;
+var localized string PrefsMenuHelp;
 
 var bool bMenuModified;
 
@@ -22,6 +24,7 @@ final private function ModifyMenu()
     if (Menu != none)
     {
         Menu.c_Main.AddTab(MenuName, string(class'DorianServerBindPanel'),, MenuHelp);
+        Menu.c_Main.AddTab(PrefsMenuName, "InvasionProv1_7modV1.InvasionProPlayerPrefsMenu",, PrefsMenuHelp);
         bMenuModified = true;
     }
 }
@@ -75,7 +78,10 @@ event NotifyLevelChange()
     local UT2K4PlayerLoginMenu LoginMenu;
 
     foreach AllObjects(class'UT2K4PlayerLoginMenu', LoginMenu)
+    {
         LoginMenu.c_Main.RemoveTab(MenuName);
+        LoginMenu.c_Main.RemoveTab(PrefsMenuName);
+    }
 
     Master.RemoveInteraction(self);
 }
@@ -86,7 +92,6 @@ defaultproperties
     CustomCmd(2)="changeammo"
     CustomCmd(3)="reloadmenow"
     CustomCmd(4)="mutate randomswitch"
-    CustomCmd(5)="mutate playerpreferences"
     CustomCmd(6)="RPGArtifactHoldStart 1"
     CustomCmd(7)="RPGArtifactHoldStart -1"
     CustomCmd(8)="ActivateItem"
@@ -94,5 +99,7 @@ defaultproperties
     CustomCmd(10)="RPGChangeLoadout"
     MenuName="Server Binds"
     MenuHelp="Keys and commands that only apply on this server"
+    PrefsMenuName="Player Preferences"
+    PrefsMenuHelp="Interaction text and bar size, gib settings, and on/off for interaction text and damage numbers. Client only."
     bRequiresTick=True
 }

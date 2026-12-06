@@ -5,7 +5,6 @@ var automated DorianKeyBindEdit e_Key0;
 var automated DorianKeyBindEdit e_Key2;
 var automated DorianKeyBindEdit e_Key3;
 var automated DorianKeyBindEdit e_Key4;
-var automated DorianKeyBindEdit e_Key5;
 var automated DorianKeyBindEdit e_Key6;
 var automated DorianKeyBindEdit e_Key7;
 var automated DorianKeyBindEdit e_Key8;
@@ -16,7 +15,6 @@ var automated GUILabel l_Key0;
 var automated GUILabel l_Key2;
 var automated GUILabel l_Key3;
 var automated GUILabel l_Key4;
-var automated GUILabel l_Key5;
 var automated GUILabel l_Key6;
 var automated GUILabel l_Key7;
 var automated GUILabel l_Key8;
@@ -25,7 +23,7 @@ var automated GUILabel l_Key10;
 
 var automated GUIButton b_Clear;
 var string ClearText;
-var string TitanText, AmmoText, ReloadText, RandomText, GibPrefText, NextArtText, PrevArtText, ActArtText, GrappleText, LoadoutText;
+var string TitanText, AmmoText, ReloadText, RandomText, NextArtText, PrevArtText, ActArtText, GrappleText, LoadoutText;
 var bool bReady;
 
 function InitComponent(GUIController InController, GUIComponent InOwner)
@@ -36,7 +34,6 @@ function InitComponent(GUIController InController, GUIComponent InOwner)
    e_Key2.KeyCode = class'DorianServerInteractions'.default.CustomKey[2];
    e_Key3.KeyCode = class'DorianServerInteractions'.default.CustomKey[3];
    e_Key4.KeyCode = class'DorianServerInteractions'.default.CustomKey[4];
-   e_Key5.KeyCode = class'DorianServerInteractions'.default.CustomKey[5];
    e_Key6.KeyCode = class'DorianServerInteractions'.default.CustomKey[6];
    e_Key7.KeyCode = class'DorianServerInteractions'.default.CustomKey[7];
    e_Key8.KeyCode = class'DorianServerInteractions'.default.CustomKey[8];
@@ -47,7 +44,6 @@ function InitComponent(GUIController InController, GUIComponent InOwner)
    l_Key2.Caption = AmmoText;
    l_Key3.Caption = ReloadText;
    l_Key4.Caption = RandomText;
-   l_Key5.Caption = GibPrefText;
    l_Key6.Caption = NextArtText;
    l_Key7.Caption = PrevArtText;
    l_Key8.Caption = ActArtText;
@@ -70,7 +66,6 @@ function bool ClearClicked(GUIComponent Sender)
    e_Key2.ResetKey();
    e_Key3.ResetKey();
    e_Key4.ResetKey();
-   e_Key5.ResetKey();
    e_Key6.ResetKey();
    e_Key7.ResetKey();
    e_Key8.ResetKey();
@@ -89,7 +84,6 @@ final private function SaveAll()
    class'DorianServerInteractions'.default.CustomKey[2] = EInputKey(e_Key2.KeyCode);
    class'DorianServerInteractions'.default.CustomKey[3] = EInputKey(e_Key3.KeyCode);
    class'DorianServerInteractions'.default.CustomKey[4] = EInputKey(e_Key4.KeyCode);
-   class'DorianServerInteractions'.default.CustomKey[5] = EInputKey(e_Key5.KeyCode);
    class'DorianServerInteractions'.default.CustomKey[6] = EInputKey(e_Key6.KeyCode);
    class'DorianServerInteractions'.default.CustomKey[7] = EInputKey(e_Key7.KeyCode);
    class'DorianServerInteractions'.default.CustomKey[8] = EInputKey(e_Key8.KeyCode);
@@ -193,15 +187,6 @@ defaultproperties
    End Object
    e_Key4=DorianKeyBindEdit'DorianServerInteractionsV1.DorianServerBindPanel.Key4Edit'
 
-   Begin Object Class=GUILabel Name=Key5Label
-      TextColor=(B=255,G=255,R=255)
-      WinTop=0.460000
-      WinLeft=0.030000
-      WinWidth=0.250000
-      WinHeight=0.040000
-   End Object
-   l_Key5=GUILabel'DorianServerInteractionsV1.DorianServerBindPanel.Key5Label'
-
    Begin Object Class=GUILabel Name=Key6Label
       TextColor=(B=255,G=255,R=255)
       WinTop=0.100000
@@ -219,20 +204,6 @@ defaultproperties
       WinHeight=0.040000
    End Object
    l_Key7=GUILabel'DorianServerInteractionsV1.DorianServerBindPanel.Key7Label'
-
-   Begin Object Class=DorianKeyBindEdit Name=Key5Edit
-      OnKeyChanged=DorianServerBindPanel.AnyKeyChanged
-      WinTop=0.460000
-      WinLeft=0.300000
-      WinWidth=0.180000
-      WinHeight=0.040000
-      OnActivate=Key5Edit.InternalActivate
-      OnDeActivate=Key5Edit.InternalDeactivate
-      OnClick=Key5Edit.MouseClick
-      OnKeyType=Key5Edit.InternalOnKeyType
-      OnKeyEvent=Key5Edit.InternalOnKeyEvent
-   End Object
-   e_Key5=DorianKeyBindEdit'DorianServerInteractionsV1.DorianServerBindPanel.Key5Edit'
 
    Begin Object Class=DorianKeyBindEdit Name=Key6Edit
       OnKeyChanged=DorianServerBindPanel.AnyKeyChanged
@@ -335,7 +306,6 @@ defaultproperties
    AmmoText="Change Ammo"
    ReloadText="Reload"
    RandomText="Select Random Weapon"
-   GibPrefText="Player Preferences Menu"
    NextArtText="Next Artifact"
    PrevArtText="Previous Artifact"
    ActArtText="Activate Artifact"
